@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auth Page</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="auth-container">
+    <div class="tabs">
+      <button onclick="showForm('login')">Login</button>
+      <button onclick="showForm('signup')">Signup</button>
+    </div>
+
+    <!-- Login Form -->
+    <form id="loginForm" action="/login" method="POST" class="auth-form">
+      <h2>Login</h2>
+      <input type="text" name="username" placeholder="Enter username" required />
+      <input type="password" name="password" placeholder="Enter password" required />
+      <!-- ✅ Only one button here -->
+      <button type="submit">Submit</button>
+    </form>
+
+    <!-- Signup Form -->
+    <form id="signupForm" action="/signup" method="POST" class="auth-form" style="display:none;">
+      <h2>Signup</h2>
+      <input type="text" name="username" placeholder="Choose username" required />
+      <input type="password" name="password" placeholder="Choose password" required />
+      <!-- ✅ Only one button here -->
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    function showForm(form) {
+      document.getElementById("loginForm").style.display = form === "login" ? "block" : "none";
+      document.getElementById("signupForm").style.display = form === "signup" ? "block" : "none";
+    }
+  </script>
+</body>
+</html>
